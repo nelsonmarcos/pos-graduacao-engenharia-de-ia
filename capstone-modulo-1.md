@@ -61,8 +61,10 @@ Abordagem
 
 Scrapping de páginas de suporte da AWS e treinamento de um modelo para extração de entidades como nome de serviço, versão e datas de suporte.
 
+Capacidade de identificar e classificar informações em documentos com estruturas variadas, desde que existam dados de treinamento representativos.
+
 Vantagens
-* Operação resiliente(mudanças em páginas web não impactam a solução)
+* Capacidade de mapeamento de informações em caso de variações das fontes de informações (desde que existam dados suficientes para treinamento do modelo_
 
 Desvantagens
 * Complexidade
@@ -74,7 +76,7 @@ Alternativa C - Solução por LLM
 
 Abordagem
 
-Perguntar ao modelo qual é o ciclo de suporte de versões específicas de cada produto.
+Consultas diretas ao modelo para obter o ciclo de suporte dos produtos.
 
 Vantagens
 * Facilidade de uso
@@ -130,9 +132,10 @@ Em cenários onde houverem grandes reestruturações da documentação da AWS, �
 
 Risco|Impacto|Mitigação
 |---|---|---|
+Base de dados desatualizada|Alto|Atualização programada e alertas de falha
 Alucinação do modelo|Alto|Validação humana na última etapa
 Crestimento de custo|Baixo|Alertas de custos da automação
-Surgimento de serviços não mapeados|Médio|Acompanhamento humano
+Serviços não mapeados|Médio|Acompanhamento humano
 
 8. Conclusão
 
