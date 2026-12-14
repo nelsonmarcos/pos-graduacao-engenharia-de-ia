@@ -1,29 +1,30 @@
 1 - Definição do problema
 
-Uma fintech de 1000 funcionários e 100 mil clientes tem percebido um aumento de gastos com serviços de suporte estendido da AWS. Esse serviço é uma cobrança feita pela AWS para clientes que executem versões de serviços que não possuem suporte oficial dos seus desenvolvedores.
+Uma fintech de 1000 funcionários e 100 mil clientes tem percebido um aumento de gastos com tarifas de suporte estendido da AWS. Essa tarifa é uma cobrança feita pela AWS para clientes que executam versões de serviços que não possuem suporte oficial da comunidade/empresas que os desenvolvem.
 
 Situação atual:
 
-O controle com os gastos é totalmente reativo. Não há um local centralizado com o inventário dos bancos de dados 
+O acompanhamento dessas tarifas é totalmente manual e reativo. Não há nenhuma atuação que verifique quais sistemas se aproximam do período final de suporte e nem dos sistemas que já estão em suporte estendido.
 
-Embora a AWS forneça uma API com o ciclo de suporte de alguns serviços, para outros serviços a informação é disponibilizada através de páginas web que não possuem uma ou estrutura fixa.
+Além disso, esse cenário trás um desafio: embora a AWS forneça uma API com o ciclo de suporte de alguns serviços, para outros serviços a informação é disponibilizada através de páginas web que não possuem uma ou estrutura fixa.
 
 Objetivo do negócio
 
-Mapear de forma programática o ciclo de suporte de todos os bancos de dados da AWS afim de notificar gerentes e diretores o cenário atual, com o intuito evitar que instâncias de bancos de dados entrem em cobrança de suporte estendido.
+Mapear de forma programática o ciclo de suporte de todos os serviços da AWS que possuem suporte estentido, afim de notificar gerentes e diretores o cenário atual, com o intuito evitar que essa tarifca incorra desnecessariamente.
 
 
 2 - Natureza do problema
 
 Categoria|Avaliação
-Derterminístico|Parciamentle
+|---|---|
+Derterminístico|Parcialmente
 Previsão(ML) | Não
 Linguagem / Interpretação|Parcialmente
 Autonomia / Agente | Não
 
 Análise:
 
-Para os serviços que possuem APIs que informam as datas dos ciclos de suporte, o desenvolvimento de uma solução determinística funcionaria muito bem. Entretanto para os serviços que não possuem essa API, a solução determinística é mais frágil pois está sujeita a conteúdo de páginas web que não possuem contratos e estrutura confiável.
+Conformes descrito anteriormente, alguns serviços possuem APIs que informam o período de suporte e o início de tarifas de suporte estendido. Para os serviços que cujas APIs informam as datas dos ciclos de suporte, o desenvolvimento de uma solução determinística atende os requisitos. Entretanto para os serviços que não possuem essa API, a solução determinística é mais frágil pois precisa ler conteúdo de páginas web que não possuem contratos e estrutura confiável.
 
 Categoria predominante:
 
@@ -39,12 +40,15 @@ Obter as datas de ciclo de vida da API e realizando parse de texto nas páginas 
 
 Vantagens
 
-Previsibilidade
-Controle
+* Previsibilidade
+* Controle
 
 Desvantagens / Riscos
 
-Frágilidade em caso de mudanças nas páginas web
+* Frágilidade em caso de mudanças nas páginas web
+
+Custo
+Alto custo de desenvolvimento e baixo custo operacional
 
 Alternativa B - Machine Learning
 
@@ -53,13 +57,13 @@ Abordagem
 Treinar um modelo para prever o ciclo de suporte dos serviços baseando-se nas informações históricas
 
 Vantagens
-Operação resiliente(mudanças em páginas web não impactam a solução)
-
+* Operação resiliente(mudanças em páginas web não impactam a solução)
 
 Desvantagens
-Complexidade
-Menor precisão
+* Confiabilidade limitada
+* Complexidade
 
+Alto custo de desenvolvimento e baixo custo operacional
 
 Alternativa C - Solução por LLM
 
@@ -68,23 +72,28 @@ Abordagem
 Perguntar ao modelo qual é o ciclo de suporte de versões específicas de cada produto.
 
 Vantagens
-Facilidade de uso
+* Facilidade de uso
 
 Desvantagens
-Risco de informações inconsistentes
-Risco de alucinação
+* Risco de informações inconsistentes
+* Risco de alucinação
+
+Baixo custo de desenvolvimento e baixo custo operacional
 
 Alternativa D - Solução híbrida
 
 Abordagem
 
-Obter através da API os ciclos de suporte que estejam disponíveis e encaminhar para a LLM as páginas web da documentação de serviços que não possuam APIs.
+Obter através da API os ciclos de suporte que estejam disponíveis e utilizar LLM para leitura e navageção  das páginas web da documentação de serviços que não possuam APIs. Em seguida soilicitar a validação dos dados obtivos por um  humano.
 
 Uma vez criada a estrutura de dados com todos os ciclos de suporte, é possível criar uma automação que verifique a versão de cada serviço e notifique o seu responsável de acordo com a proximidade do fim do suporte padrão.
 
-4. Critérios de comparação
+Baixo custo de desenvolvimento e baixo custo operacional
+
+4. Matriz comparativa de soluções
 
 Critério|Regras|ML|LLM|Hibrido
+|---|---|---|---|---
 Custo de implantação|baixo|médio|médio|baixo
 Custo Operacional|baixo|baixo|baixo|baixo
 Templo de implemenetação|baixo|baixo|baixo|baixo|
@@ -96,6 +105,7 @@ Governança|alta|media|media|alta
 Informações adicionais
 
 Custo de implementação: para esse cenário foi considerado o volume de dados e o tamanho do projeto
+
 Custo Operacional: por ser uma operação de baixo risco, não há necessidade de alto investimento em operacional
 Tempo de implementação: consideramos baixo um tempo inferior a 1 mês de trabalho
 
