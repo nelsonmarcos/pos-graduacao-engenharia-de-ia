@@ -10,7 +10,7 @@ Esse cenário possui as seguintes características:
 
 * A AWS oferece uma API com os ciclos de suporte de seus produtos
 * Entretanto a API informa para alguns serviços, para outros serviços a informação é disponibilizada através de páginas web que não possuem uma ou estrutura fixa
-* A AWS tipicamente avisa mudanças no ciclo de suporte com um período de 12 meses de antecedência 
+* A AWS tipicamente avisa mudanças no ciclo de suporte com um período de 12 meses de antecedência e que atualmente existem 9 calendários de suporte estendido. 
 
 Nesse cenário, criar um sistema automatizado para gestão de ciclo de suporte requer a habilidade de lidar com dados estruturados e não estruturados.
 
@@ -53,8 +53,7 @@ Desvantagens / Riscos
 
 * Frágilidade em caso de mudanças nas páginas web
 
-Custo
-Alto custo de desenvolvimento e baixo custo operacional
+Baixo custo de desenvolvimento e baixo custo operacional
 
 Alternativa B - Machine Learning
 
@@ -120,6 +119,8 @@ Tempo de implementação: consideramos baixo um tempo inferior a 1 mês de traba
 Para o cenário atual, recomendamos a solução híbrida.
 
 Essa solução aproveita ferramentas mais robustas (APIs) e oferece facilidade para o desafio da leitura semântica de páginas web. Por último, a validação humana na última etapa, garante que o comportamento probabilístico da LLM gere inconsistência no sistema.
+
+Estima-se um custo de desenvolvimento em torno de $10.000,00 e custo anual de manutenção e operação em torno de $3.000,00.
 
 6. Limitações
 
